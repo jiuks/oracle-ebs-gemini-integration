@@ -1,0 +1,151 @@
+# Oracle EBS + Gemini Enterprise Configuration
+
+# Oracle Database Connection
+oracle:
+  host: ${ORACLE_HOST}
+  port: ${ORACLE_PORT:1521}
+  service_name: ${ORACLE_SERVICE_NAME}
+  # OR use SID:
+  # sid: ${ORACLE_SID}
+  
+  user: ${ORACLE_USER}
+  password: ${ORACLE_PASSWORD}
+  
+  # Connection mode: thin or thick
+  mode: thin
+  
+  # Oracle Instant Client (required for thick mode)
+  oracle_client_lib_dir: ${ORACLE_CLIENT_LIB_DIR}
+  
+  # Connection pool settings
+  pool:
+    min_size: 5
+    max_size: 20
+    increment: 1
+    timeout: 30
+  
+  # Query settings
+  query:
+    timeout: 30
+    max_rows: 10000
+    prefetchrows: 100
+  
+  # Security
+  security:
+    readonly: true
+    ssl_enabled: true
+    wallet_location: ${ORACLE_WALLET_LOCATION}
+    wallet_password: ${ORACLE_WALLET_PASSWORD}
+
+# Google Cloud Platform
+gcp:
+  project_id: ${GCP_PROJECT_ID}
+  location: ${GCP_LOCATION:global}
+  
+  # Vertex AI Search
+  vertex_search:
+    datastore_id: oracle-ebs-schema
+    engine_id: oracle-ebs-engine
+  
+  # Gemini Model
+  model:
+    name: gemini-2.0-flash-001
+    # Alternative: gemini-2.0-pro-001 for more complex queries
+  
+  # GCS bucket for staging
+  gcs_bucket: ${GCS_BUCKET}
+
+# Schema Extraction
+schema:
+  # Schemas to extract
+  schemas:
+    - APPS
+  
+  # Table patterns (empty = all tables)
+  patterns:
+    - AP_%
+    - AR_%
+    - GL_%
+    - PO_%
+  
+  # Include row counts (can be slow)
+  include_row_counts: true
+  
+  # Export formats
+  export_formats:
+    - jsonl
+    - json
+    - markdown
+
+# RAG Configuration
+rag:
+  # Maximum schema documents to retrieve
+  max_results: 5
+  
+  # Schema context formatting
+  formatting:
+    include_examples: true
+    include_relationships: true
+
+# Query Validation
+validation:
+  # Enable strict validation
+  strict: true
+  
+  # Maximum query complexity
+  max_joins: 10
+  max_subqueries: 5
+
+# Logging
+logging:
+  level: INFO
+  # Options: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # Log files
+  files:
+    main: logs/oracle_ebs_gemini.log
+    query: logs/queries.log
+    error: logs/errors.log
+  
+  # Log rotation
+  rotation:
+    max_bytes: 10485760  # 10MB
+    backup_count: 5
+
+# Monitoring
+monitoring:
+  # Enable OpenTelemetry
+  enabled: true
+  
+  # OpenTelemetry configuration
+  opentelemetry:
+    endpoint: ${OTEL_ENDPOINT}
+    service_name: oracle-ebs-gemini-integration
+  
+  # Metrics collection
+  metrics:
+    enabled: true
+    interval: 60  # seconds
+  
+  # Health checks
+  health_check:
+    enabled: true
+    interval: 300  # seconds
+
+# API Server (if deploying as service)
+api:
+  host: 0.0.0.0
+  port: 8080
+  
+  # CORS settings
+  cors:
+    enabled: true
+    allowed_origins:
+      - "*"
+  
+  # Rate limiting
+  rate_limit:
+    enabled: true
+    requests_per_minute: 60

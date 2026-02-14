@@ -1,0 +1,49 @@
+# Core dependencies
+python-oracledb>=2.0.0
+google-cloud-aiplatform>=1.40.0
+google-cloud-discoveryengine>=0.11.0
+google-cloud-storage>=2.14.0
+vertexai>=1.40.0
+
+# Configuration and environment
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+
+# Data processing
+pandas>=2.1.0
+numpy>=1.24.0
+
+# Async support
+asyncio>=3.4.3
+aiofiles>=23.2.1
+
+# Logging and monitoring
+python-json-logger>=2.0.7
+opentelemetry-api>=1.21.0
+opentelemetry-sdk>=1.21.0
+opentelemetry-instrumentation>=0.42b0
+opentelemetry-exporter-otlp>=1.21.0
+
+# SQL parsing and validation
+sqlparse>=0.4.4
+
+# Testing
+pytest>=7.4.3
+pytest-asyncio>=0.21.1
+pytest-cov>=4.1.0
+pytest-mock>=3.12.0
+
+# Development tools
+black>=23.12.0
+flake8>=6.1.0
+mypy>=1.7.1
+isort>=5.13.2
+
+# Documentation
+sphinx>=7.2.6
+sphinx-rtd-theme>=2.0.0
+
+# API server (optional)
+fastapi>=0.104.1
+uvicorn[standard]>=0.24.0
+pydantic>=2.5.2

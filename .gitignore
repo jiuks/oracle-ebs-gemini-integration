@@ -1,0 +1,86 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment and secrets
+.env
+*.pem
+*.key
+*.crt
+config/secrets.yaml
+wallet/
+
+# Logs
+logs/
+*.log
+
+# Output files
+output/
+*.jsonl
+*.csv
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+.nox/
+
+# Mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Documentation
+docs/_build/
+site/
+
+# GCP credentials
+*-key.json
+service-account*.json
+gcp-credentials.json
+
+# Oracle specific
+*.dmp
+*.log
+tnsnames.ora
+sqlnet.ora
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+.cache/
